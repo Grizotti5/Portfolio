@@ -374,6 +374,8 @@ nav a:hover{
     backdrop-filter:blur(20px);
 
     transition:.3s;
+
+    cursor:pointer;
 }
 
 .project:hover{
@@ -382,15 +384,92 @@ nav a:hover{
 
 .project img{
     width:100%;
+    height:210px;
+    object-fit:cover;
     display:block;
+}
+
+.project-banner{
+    width:100%;
+    height:210px;
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:14px;
+    background:
+    linear-gradient(
+        135deg,
+        rgba(140,82,255,.45),
+        rgba(0,245,255,.25)
+    );
+    overflow:hidden;
+}
+
+.project-banner::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+    radial-gradient(circle at 30% 20%, rgba(255,255,255,.12), transparent 45%),
+    radial-gradient(circle at 80% 80%, rgba(255,255,255,.08), transparent 45%);
+}
+
+.project-banner i{
+    font-size:3.4rem;
+    color:rgba(255,255,255,.92);
+    filter:drop-shadow(0 0 18px rgba(140,82,255,.7));
+    z-index:1;
+}
+
+.project-banner span{
+    font-size:.72rem;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    color:rgba(255,255,255,.65);
+    z-index:1;
+}
+
+.project-badge{
+    position:absolute;
+    top:14px;
+    right:14px;
+    background:rgba(5,8,22,.55);
+    border:1px solid rgba(255,255,255,.25);
+    backdrop-filter:blur(10px);
+    padding:5px 14px;
+    border-radius:20px;
+    font-size:.68rem;
+    letter-spacing:.5px;
+    z-index:2;
 }
 
 .project-content{
     padding:20px;
 }
 
-.project-content h3{
+.project-content h3,
+.project-content h5{
     margin-bottom:10px;
+}
+
+.live-link{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    margin-top:15px;
+    padding:12px 22px;
+    border-radius:15px;
+    color:white;
+    text-decoration:none;
+    font-size:.9rem;
+    background:
+    linear-gradient(
+    135deg,
+    #8c52ff,
+    #00f5ff
+    );
 }
 
 
@@ -551,17 +630,64 @@ nav ul{
 <section class="section" id="projects">
     <h2 class="section-title">Projetos</h2>
     <div class="projects">
-        <div class="project" type="button" data-bs-toggle="modal" data-bs-target="#agendamento">
-            <img src="https://picsum.photos/600/350?1">
+
+        <div class="project" data-bs-toggle="modal" data-bs-target="#assinadorA1">
+            <div class="project-banner">
+                <span class="project-badge">Em desenvolvimento</span>
+                <i class="fa-solid fa-file-signature"></i>
+                <span>Assinatura Digital A1</span>
+            </div>
             <div class="project-content">
-                <h5>Sistema de Habilitação de Casamento Digital</h3>
+                <h5>Assinador Digital A1</h5>
+                <p>Sistema para assinatura digital de documentos utilizando certificados digitais A1, com foco em validade jurídica e agilidade no fechamento de contratos.</p>
+                <p>• Em desenvolvimento</p>
+            </div>
+        </div>
+
+        <div class="project" data-bs-toggle="modal" data-bs-target="#grizottiadv">
+            <img src="https://api.microlink.io/?url=https%3A%2F%2Fgrizotti-advogados.vercel.app%2F&screenshot=true&meta=false&embed=screenshot.url&waitFor=1200" alt="Grizotti Sociedade de Advogados" loading="lazy">
+            <div class="project-content">
+                <h5>Grizotti Sociedade de Advogados</h5>
+                <p>Landing page institucional para escritório de advocacia, com foco em credibilidade, atendimento direto via WhatsApp e agendamento de consultas.</p>
+                <p>• Next.js • JavaScript • Tailwind CSS</p>
+            </div>
+        </div>
+
+        <div class="project" data-bs-toggle="modal" data-bs-target="#vivafit">
+            <img src="https://api.microlink.io/?url=https%3A%2F%2Fviva-fit-academia.vercel.app%2F&screenshot=true&meta=false&embed=screenshot.url&waitFor=1200" alt="VivaFit Academia" loading="lazy">
+            <div class="project-content">
+                <h5>VivaFit Academia</h5>
+                <p>Landing page para academia, com apresentação de planos, galeria do espaço e formulário de matrícula.</p>
+                <p>• Next.js • JavaScript • Tailwind CSS</p>
+            </div>
+        </div>
+
+        <div class="project" data-bs-toggle="modal" data-bs-target="#ananutri">
+            <img src="https://api.microlink.io/?url=https%3A%2F%2Fana-silva-nutri.vercel.app%2F&screenshot=true&meta=false&embed=screenshot.url&waitFor=1200" alt="Ana Silva Nutricionista" loading="lazy">
+            <div class="project-content">
+                <h5>Ana Silva Nutricionista</h5>
+                <p>Landing page para nutricionista, com apresentação de serviços, planos de acompanhamento e agendamento de consultas.</p>
+                <p>• Next.js • JavaScript • Tailwind CSS</p>
+            </div>
+        </div>
+
+        <div class="project" data-bs-toggle="modal" data-bs-target="#agendamento">
+            <div class="project-banner">
+                <i class="fa-solid fa-heart"></i>
+                <span>Habilitação de Casamento</span>
+            </div>
+            <div class="project-content">
+                <h5>Sistema de Habilitação de Casamento Digital</h5>
                 <p>Plataforma web para gestão completa do processo de habilitação matrimonial.</p>
                 <p>• PHP • JavaScript • Bootstrap • Tailwind CSS • MySQL</p>
             </div>
         </div>
 
-        <div class="project" type="button" data-bs-toggle="modal" data-bs-target="#documentos">
-            <img src="https://picsum.photos/600/350?2">
+        <div class="project" data-bs-toggle="modal" data-bs-target="#documentos">
+            <div class="project-banner">
+                <i class="fa-solid fa-book"></i>
+                <span>Portal Corporativo</span>
+            </div>
             <div class="project-content">
                 <h5>Portal de Documentação e Comunicação Corporativa</h5>
                 <p>Plataforma desenvolvida para centralizar documentações, manuais, tutoriais e comunicados, permitindo a distribuição organizada de informações e atualizações para clientes e usuários dos sistemas.</p>
@@ -570,7 +696,10 @@ nav ul{
         </div>
 
         <div class="project" data-bs-toggle="modal" data-bs-target="#documentoaqui">
-            <img src="https://picsum.photos/600/350?3">
+            <div class="project-banner">
+                <i class="fa-solid fa-stamp"></i>
+                <span>Documento Aqui</span>
+            </div>
             <div class="project-content">
                 <h3>Documento Aqui</h3>
                 <p>Plataforma digital para solicitação, acompanhamento e entrega de certidões e documentos oficiais, com área exclusiva para clientes e gestão completa dos processos documentais.</p>
@@ -579,7 +708,10 @@ nav ul{
         </div>
 
         <div class="project" data-bs-toggle="modal" data-bs-target="#pratas">
-            <img src="https://picsum.photos/600/350?3">
+            <div class="project-banner">
+                <i class="fa-solid fa-gem"></i>
+                <span>Nathalia Pratas</span>
+            </div>
             <div class="project-content">
                 <h5>Nathalia Pratas</h5>
                 <p>Website institucional desenvolvido para uma marca de joias em prata, com foco em apresentação de produtos, identidade visual e experiência responsiva para diferentes dispositivos.</p>
@@ -588,7 +720,10 @@ nav ul{
         </div>
 
         <div class="project" data-bs-toggle="modal" data-bs-target="#erp">
-            <img src="https://picsum.photos/600/350?3">
+            <div class="project-banner">
+                <i class="fa-solid fa-chart-line"></i>
+                <span>ERP Corporativo</span>
+            </div>
             <div class="project-content">
                 <h5>Plataforma Integrada de Gestão Empresarial</h5>
                 <p>Sistema corporativo em desenvolvimento para integração dos setores da empresa. Atuação no módulo financeiro, com gestão de cobranças, geração de boletos, remessas bancárias, envio automatizado de cobranças e conciliação financeira por arquivos de retorno.</p>
@@ -609,6 +744,260 @@ nav ul{
         </form>
     </div>
 </section>
+
+<div class="modal fade" id="assinadorA1" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+  <div class="modal-dialog modal-xl">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="staticBackdropLabel">Assinador Digital A1</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="project-details">
+
+            <p class="project-description">
+                Projeto em desenvolvimento: um sistema de assinatura digital de
+                documentos que utiliza certificados digitais do tipo A1, permitindo
+                assinar contratos e arquivos eletronicamente com validade jurídica,
+                sem depender de papel ou reconhecimento de firma presencial.
+            </p>
+
+            <div class="feature-box">
+                <h5>Assinatura com Certificado A1</h5>
+                <p>
+                    Upload e leitura do certificado digital A1 do usuário para aplicar
+                    assinaturas eletrônicas em documentos PDF, garantindo autenticidade
+                    e integridade do arquivo assinado.
+                </p>
+            </div>
+
+            <div class="feature-box">
+                <h5>Gestão de Documentos e Assinantes</h5>
+                <p>
+                    Envio de documentos para múltiplos signatários, acompanhamento do
+                    status de cada assinatura e histórico completo do processo.
+                </p>
+            </div>
+
+            <div class="feature-box">
+                <h5>Segurança e Rastreabilidade</h5>
+                <p>
+                    Registro de trilha de auditoria (log de assinatura, data, hora e
+                    identificação do certificado) para garantir a validade jurídica dos
+                    documentos assinados.
+                </p>
+            </div>
+
+            <p class="project-description">
+                Projeto pessoal em construção, com o objetivo de oferecer uma
+                alternativa mais enxuta e personalizável às plataformas de assinatura
+                digital já existentes no mercado.
+            </p>
+
+            <h5>Tecnologias Utilizadas</h5>
+
+            <div class="tech-stack">
+                <span>• Em definição</span>
+            </div>
+
+        </div>
+
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="grizottiadv" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+  <div class="modal-dialog modal-xl">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="staticBackdropLabel">Grizotti Sociedade de Advogados</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="project-details">
+
+            <p class="project-description">
+                Landing page institucional desenvolvida como modelo para escritórios de
+                advocacia, com foco em transmitir rigor técnico, credibilidade e
+                atuação estratégica.
+            </p>
+
+            <div class="feature-box">
+                <h5>Contato Direto</h5>
+                <p>
+                    Botões de ação rápida para agendamento de consulta e atendimento
+                    imediato via WhatsApp, reduzindo a fricção entre visitante e
+                    escritório.
+                </p>
+            </div>
+
+            <div class="feature-box">
+                <h5>Apresentação Institucional</h5>
+                <p>
+                    Seção "Sobre" com histórico e posicionamento do escritório, além de
+                    informações de contato, endereço e horários de atendimento.
+                </p>
+            </div>
+
+            <div class="feature-box">
+                <h5>Design Responsivo</h5>
+                <p>
+                    Layout adaptado para diferentes dispositivos, com identidade visual
+                    sóbria alinhada ao segmento jurídico.
+                </p>
+            </div>
+
+            <h5>Tecnologias Utilizadas</h5>
+
+            <div class="tech-stack">
+                <span>• Next.js</span>
+                <span>• JavaScript</span>
+                <span>• Tailwind CSS</span>
+            </div>
+
+            <a href="https://grizotti-advogados.vercel.app/" target="_blank" rel="noopener" class="live-link">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i> Ver site ao vivo
+            </a>
+
+        </div>
+
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="vivafit" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+  <div class="modal-dialog modal-xl">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="staticBackdropLabel">VivaFit Academia</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="project-details">
+
+            <p class="project-description">
+                Landing page desenvolvida como modelo para academias, com foco em
+                conversão de visitantes em matrículas através da apresentação clara de
+                planos e benefícios.
+            </p>
+
+            <div class="feature-box">
+                <h5>Planos Comparativos</h5>
+                <p>
+                    Seção com três planos (Essencial, Performance e Elite), destacando
+                    benefícios de cada faixa de preço para facilitar a decisão do
+                    visitante.
+                </p>
+            </div>
+
+            <div class="feature-box">
+                <h5>Galeria do Espaço</h5>
+                <p>
+                    Galeria de imagens do ambiente da academia, reforçando a estrutura e
+                    o clima motivacional do espaço.
+                </p>
+            </div>
+
+            <div class="feature-box">
+                <h5>Formulário de Matrícula</h5>
+                <p>
+                    Modal de inscrição vinculado ao plano escolhido, coletando os dados
+                    do interessado para contato posterior.
+                </p>
+            </div>
+
+            <h5>Tecnologias Utilizadas</h5>
+
+            <div class="tech-stack">
+                <span>• Next.js</span>
+                <span>• JavaScript</span>
+                <span>• Tailwind CSS</span>
+            </div>
+
+            <a href="https://viva-fit-academia.vercel.app/" target="_blank" rel="noopener" class="live-link">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i> Ver site ao vivo
+            </a>
+
+        </div>
+
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="ananutri" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+  <div class="modal-dialog modal-xl">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="staticBackdropLabel">Ana Silva Nutricionista</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="project-details">
+
+            <p class="project-description">
+                Landing page desenvolvida como modelo para profissionais de nutrição,
+                com foco em apresentar serviços, planos de acompanhamento e facilitar o
+                agendamento de consultas.
+            </p>
+
+            <div class="feature-box">
+                <h5>Apresentação de Serviços</h5>
+                <p>
+                    Seção destacando consulta presencial, consulta online e mentoria
+                    alimentar, com linguagem acolhedora e foco em resultados sem dietas
+                    restritivas.
+                </p>
+            </div>
+
+            <div class="feature-box">
+                <h5>Planos de Acompanhamento</h5>
+                <p>
+                    Três planos de acompanhamento com valores e benefícios, facilitando
+                    a comparação e escolha por parte do paciente.
+                </p>
+            </div>
+
+            <div class="feature-box">
+                <h5>Agendamento de Consulta</h5>
+                <p>
+                    Modal de agendamento vinculado ao serviço escolhido, além de
+                    formulário de contato e informações de atendimento.
+                </p>
+            </div>
+
+            <h5>Tecnologias Utilizadas</h5>
+
+            <div class="tech-stack">
+                <span>• Next.js</span>
+                <span>• JavaScript</span>
+                <span>• Tailwind CSS</span>
+            </div>
+
+            <a href="https://ana-silva-nutri.vercel.app/" target="_blank" rel="noopener" class="live-link">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i> Ver site ao vivo
+            </a>
+
+        </div>
+
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+      </div>
+    </div>
+  </div>
+</div>
 
 <div class="modal fade" id="agendamento" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
   <div class="modal-dialog modal-xl">
