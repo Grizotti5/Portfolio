@@ -82,7 +82,7 @@ export default function Home() {
       >
         <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {services.map((s) => (
-            <li key={s.title} className="card-glow reveal rounded-2xl border border-line bg-surface p-6">
+            <li key={s.title} className="card-glow reveal rounded-2xl border border-line bg-surface p-6 shadow-card">
               <div className="mb-5 inline-flex rounded-xl bg-linear-to-br from-accent/25 to-accent-2/15 p-3 text-accent-2 ring-1 ring-line">
                 <Icon name={s.icon} className="size-6" />
               </div>

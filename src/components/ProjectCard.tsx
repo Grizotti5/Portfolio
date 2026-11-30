@@ -21,7 +21,7 @@ function Cover({ project, large }: { project: Project; large?: boolean }) {
   const Mockup = mockups[project.slug];
   return (
     <div
-      className={`relative flex w-full items-center justify-center overflow-hidden bg-linear-to-br from-accent/30 via-surface-2 to-accent-2/20 ${
+      className={`relative flex w-full items-center justify-center overflow-hidden bg-linear-to-br from-accent/45 via-surface-2 to-accent-2/40 dark:from-accent/30 dark:to-accent-2/20 ${
         Mockup ? (large ? "min-h-64 p-6 sm:p-10 lg:h-full" : "min-h-52 p-6 sm:px-10") : large ? "h-44 sm:h-56 lg:h-full lg:min-h-72" : "h-36"
       }`}
     >
@@ -80,7 +80,7 @@ function Actions({ project }: { project: Project }) {
   );
 }
 
-const card = "card-glow reveal group overflow-hidden rounded-2xl border border-line bg-surface";
+const card = "card-glow reveal group overflow-hidden rounded-2xl border border-line bg-surface shadow-card";
 
 /** Cartão grande, usado nos projetos principais. */
 export function FeaturedProjectCard({ project }: { project: Project }) {

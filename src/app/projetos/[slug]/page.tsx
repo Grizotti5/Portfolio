@@ -83,7 +83,7 @@ export default async function CaseStudyPage({ params }: Props) {
             ))}
           </ul>
           {Mockup && (
-            <div className="relative mt-10 flex items-center justify-center overflow-hidden rounded-2xl border border-line bg-linear-to-br from-accent/30 via-surface-2 to-accent-2/20 px-6 py-10 sm:py-14">
+            <div className="relative mt-10 flex items-center justify-center overflow-hidden rounded-2xl border border-line bg-linear-to-br from-accent/45 via-surface-2 to-accent-2/40 px-6 dark:from-accent/30 dark:to-accent-2/20 py-10 sm:py-14">
               <div className="bg-grid absolute inset-0 opacity-60" aria-hidden="true" />
               <div className="theme-dark relative w-full max-w-md" aria-hidden="true">
                 <Mockup />
@@ -115,7 +115,7 @@ export default async function CaseStudyPage({ params }: Props) {
                   )}
                   <div className={`grid gap-4 ${items.length === 3 ? "md:grid-cols-3" : "sm:grid-cols-2"}`}>
                     {items.map((s) => (
-                      <div key={s.title} className="rounded-2xl border border-line bg-surface p-5">
+                      <div key={s.title} className="rounded-2xl border border-line bg-surface p-5 shadow-card">
                         <h4 className="font-display font-semibold">{s.title}</h4>
                         <p className="mt-2 text-sm leading-relaxed text-muted">{s.text}</p>
                       </div>
@@ -142,7 +142,7 @@ export default async function CaseStudyPage({ params }: Props) {
           Sistema corporativo: nome da empresa, código e dados reais foram omitidos por confidencialidade.
         </p>
 
-        <div className="mt-12 flex flex-col gap-6 rounded-2xl border border-line bg-surface p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+        <div className="mt-12 flex flex-col gap-6 rounded-2xl border border-line bg-surface p-6 shadow-card sm:flex-row sm:items-center sm:justify-between sm:p-8">
           <div>
             <p className="font-display text-xl font-semibold">Precisa de algo parecido?</p>
             <p className="mt-1 text-muted">Me conte sobre o seu processo e eu proponho uma solução.</p>
