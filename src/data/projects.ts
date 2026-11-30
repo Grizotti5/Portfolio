@@ -30,6 +30,11 @@ export type Project = {
   solution?: { group?: string; title: string; text: string }[];
   role?: string;
   result?: string;
+  /**
+   * Números de resultado, mostrados em destaque no cartão e na página de caso.
+   * Ex.: { value: "+1.200", label: "boletos gerados por mês" }. Vazio = não aparece.
+   */
+  metrics?: { value: string; label: string }[];
 };
 
 export const projects: Project[] = [

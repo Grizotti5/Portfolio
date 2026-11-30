@@ -48,7 +48,7 @@
     --surface-2: #141a2d;
     --line: #222a40;
     --ink: #eef1f8;
-    --muted: #a3acc4;
+    --muted: #bdc5da;
     --accent: #9b6bff;
     --accent-2: #22d3ee;
     --on-accent: #070a13;
@@ -67,7 +67,7 @@
   --surface-2: #141a2d;
   --line: #222a40;
   --ink: #eef1f8;
-  --muted: #a3acc4;
+  --muted: #bdc5da;
   --accent: #9b6bff;
   --accent-2: #22d3ee;
   --on-accent: #070a13;
@@ -150,27 +150,6 @@ body {
 }
 .card-glow:hover::after {
   opacity: 1;
-}
-
-/* Entrada suave ao rolar (só em navegadores com suporte e sem preferência por menos movimento) */
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .reveal {
-      animation: reveal linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 30%;
-    }
-  }
-}
-@keyframes reveal {
-  from {
-    opacity: 0;
-    translate: 0 24px;
-  }
-  to {
-    opacity: 1;
-    translate: none;
-  }
 }
 
 :focus-visible {

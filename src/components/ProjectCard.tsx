@@ -35,7 +35,7 @@ function Cover({ project, large }: { project: Project; large?: boolean }) {
           >
             <Mockup />
           </div>
-          <span className="absolute bottom-2 right-3 text-[10px] uppercase tracking-widest text-muted/80">Ilustração</span>
+          <span className="absolute bottom-2 right-3 rounded bg-surface/80 px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-widest text-muted">Ilustração</span>
         </>
       ) : (
         <Icon name={project.icon} className={`${large ? "size-16" : "size-12"} relative text-ink/85`} strokeWidth={1.5} />
@@ -53,6 +53,28 @@ function Techs({ techs }: { techs: string[] }) {
         </li>
       ))}
     </ul>
+  );
+}
+
+export function Metrics({ metrics, size = "sm" }: { metrics?: Project["metrics"]; size?: "sm" | "lg" }) {
+  if (!metrics?.length) return null;
+  return (
+    <dl className={`grid gap-3 ${size === "lg" ? "sm:grid-cols-3" : "mt-5 grid-cols-2 sm:grid-cols-3"}`}>
+      {metrics.map((m) => (
+        <div
+          key={m.label}
+          className={`rounded-xl border border-line bg-bg/50 ${size === "lg" ? "p-5 shadow-card" : "px-3 py-2"}`}
+        >
+          <dt className="sr-only">{m.label}</dt>
+          <dd>
+            <span className={`block font-display font-bold text-gradient ${size === "lg" ? "text-3xl" : "text-xl"}`}>
+              {m.value}
+            </span>
+            <span className={`block text-muted ${size === "lg" ? "mt-1 text-sm" : "text-xs"}`}>{m.label}</span>
+          </dd>
+        </div>
+      ))}
+    </dl>
   );
 }
 
@@ -80,7 +102,7 @@ function Actions({ project }: { project: Project }) {
   );
 }
 
-const card = "card-glow reveal group overflow-hidden rounded-2xl border border-line bg-surface shadow-card";
+const card = "card-glow group overflow-hidden rounded-2xl border border-line bg-surface shadow-card";
 
 /** Cartão grande, usado nos projetos principais. */
 export function FeaturedProjectCard({ project }: { project: Project }) {
@@ -91,6 +113,7 @@ export function FeaturedProjectCard({ project }: { project: Project }) {
         <p className="text-xs font-medium uppercase tracking-[0.16em] text-accent-2">{project.kicker}</p>
         <h3 className="mt-2 font-display text-2xl font-semibold">{project.title}</h3>
         <p className="mt-3 leading-relaxed text-muted">{project.summary}</p>
+        <Metrics metrics={project.metrics} />
         <Techs techs={project.techs} />
         <Actions project={project} />
       </div>

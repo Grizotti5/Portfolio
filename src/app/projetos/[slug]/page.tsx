@@ -6,6 +6,7 @@ import { caseStudies, type Project } from "@/data/projects";
 import { Icon } from "@/components/Icons";
 import { mockups } from "@/components/Mockups";
 import { PrimaryContactButton } from "@/components/Buttons";
+import { Metrics } from "@/components/ProjectCard";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -88,7 +89,7 @@ export default async function CaseStudyPage({ params }: Props) {
               <div className="theme-dark relative w-full max-w-md" aria-hidden="true">
                 <Mockup />
               </div>
-              <span className="absolute bottom-2 right-3 text-[10px] uppercase tracking-widest text-muted/80">Ilustração</span>
+              <span className="absolute bottom-2 right-3 rounded bg-surface/80 px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-widest text-muted">Ilustração</span>
             </div>
           )}
         </header>
@@ -132,9 +133,10 @@ export default async function CaseStudyPage({ params }: Props) {
           </Block>
         )}
 
-        {p.result && (
+        {Boolean(p.result || p.metrics?.length) && (
           <Block title="Resultado">
-            <p className="leading-relaxed text-muted">{p.result}</p>
+            <Metrics metrics={p.metrics} size="lg" />
+            {p.result && <p className={`leading-relaxed text-muted ${p.metrics?.length ? "mt-6" : ""}`}>{p.result}</p>}
           </Block>
         )}
 

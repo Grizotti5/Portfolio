@@ -8,7 +8,7 @@ import { buttonStyles } from "./Buttons";
 type Status = "idle" | "sending" | "sent" | "error";
 
 const field =
-  "w-full rounded-xl border border-line bg-bg/60 px-4 py-3 text-ink placeholder:text-muted/60 transition-colors focus:border-accent-2 focus:outline-none";
+  "w-full rounded-xl border border-line bg-bg/60 px-4 py-3 text-ink placeholder:text-muted/80 transition-colors focus:border-accent-2 focus:outline-none";
 
 export function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
