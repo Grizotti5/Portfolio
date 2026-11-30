@@ -39,12 +39,18 @@ function ErpMockup() {
   const rows: [string, keyof typeof pill, string][] = [
     ["62%", "green", "Pago"],
     ["48%", "cyan", "Enviado"],
-    ["70%", "green", "Pago"],
     ["55%", "red", "Em atraso"],
-    ["40%", "amber", "Pendente"],
   ];
+  const bars = [40, 65, 50, 80, 58, 90, 72];
   return (
-    <Window title="Financeiro · Cobranças">
+    <Window title="ERP · Painel">
+      <div className="mb-3 flex gap-1 text-[9px] font-medium">
+        {["Receber", "Pagar", "Chamados", "Backups"].map((t, i) => (
+          <span key={t} className={`rounded-md px-2 py-1 ${i === 0 ? "bg-accent/20 text-accent" : "text-muted"}`}>
+            {t}
+          </span>
+        ))}
+      </div>
       <div className="mb-3 grid grid-cols-3 gap-2">
         {[
           ["Recebido", "bg-emerald-400/70", "78%"],
@@ -57,6 +63,15 @@ function ErpMockup() {
               <span className={`block h-1.5 rounded-full ${color}`} style={{ width: w }} />
             </span>
           </div>
+        ))}
+      </div>
+      <div className="mb-3 flex h-12 items-end gap-1.5 rounded-lg border border-white/10 bg-white/[0.03] px-2 pb-1.5 pt-2">
+        {bars.map((h, i) => (
+          <span
+            key={i}
+            className="flex-1 rounded-sm bg-linear-to-t from-accent/60 to-accent-2/80"
+            style={{ height: `${h}%` }}
+          />
         ))}
       </div>
       <ul className="space-y-2">

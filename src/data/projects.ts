@@ -26,7 +26,8 @@ export type Project = {
   /** Conteúdo da página de caso. */
   context?: string;
   problem?: string;
-  solution?: { title: string; text: string }[];
+  /** `group` opcional separa os itens em blocos (ex.: "Financeiro", "Infraestrutura"). */
+  solution?: { group?: string; title: string; text: string }[];
   role?: string;
   result?: string;
 };
@@ -35,38 +36,52 @@ export const projects: Project[] = [
   {
     slug: "erp-financeiro",
     category: "profissional",
-    title: "Módulo financeiro de ERP corporativo",
-    kicker: "Automação financeira",
+    title: "ERP corporativo: financeiro e infraestrutura",
+    kicker: "Gestão empresarial",
     summary:
-      "Módulo financeiro de uma plataforma de gestão empresarial: cobranças de mensalidades e serviços, geração de boletos, remessa bancária, envio automático de cobranças por e-mail e conciliação por arquivos de retorno.",
+      "Plataforma de gestão que integra os setores da empresa. No financeiro: contas a receber com boletos, remessa e conciliação bancária, e contas a pagar com filtros e gráficos. Na infraestrutura: chamados, ordens de serviço, viagens técnicas e acompanhamento dos backups dos clientes.",
     icon: "banknote",
     techs: ["Laravel", "Vue.js", "PHP", "MySQL", "Tailwind CSS"],
     caseStudy: true,
     context:
-      "Empresa de tecnologia que atende clientes com mensalidades, chamados técnicos e ordens de serviço. A plataforma de gestão integra os setores da empresa em um único sistema, e o financeiro foi um dos primeiros módulos.",
+      "Empresa de tecnologia que atende clientes com mensalidades, suporte técnico e ordens de serviço. A plataforma de gestão reúne os setores da empresa em um único sistema, começando pelo financeiro e pela infraestrutura.",
     problem:
-      "A cobrança era feita de forma manual: gerar boletos um a um, enviar para cada cliente, conferir no extrato quem pagou e dar baixa. O processo tomava tempo da equipe e abria espaço para erros e cobranças esquecidas.",
+      "Cobranças, pagamentos e atendimentos técnicos eram controlados de forma manual e em ferramentas separadas: boletos gerados um a um, pagamentos conferidos no extrato, contas a pagar sem visão consolidada e chamados, visitas técnicas e backups acompanhados de forma dispersa.",
     solution: [
       {
-        title: "Gestão de cobranças",
-        text: "Cadastro e controle de mensalidades, custos de chamados técnicos, ordens de serviço e demais cobranças de cada cliente.",
+        group: "Financeiro",
+        title: "Contas a receber",
+        text: "Cobranças de mensalidades, chamados e ordens de serviço, com geração de boletos, arquivos de remessa no padrão do banco e envio automático para o e-mail do cliente.",
       },
       {
-        title: "Boletos e remessa bancária",
-        text: "Geração de boletos e dos arquivos de remessa no padrão do banco, com envio automático da cobrança para o e-mail do cliente.",
+        group: "Financeiro",
+        title: "Conciliação bancária",
+        text: "Leitura dos arquivos de retorno, identificação automática dos pagamentos e baixa das cobranças. Baixa manual e reenvio de boletos para os casos especiais.",
       },
       {
-        title: "Conciliação por arquivo de retorno",
-        text: "Leitura dos arquivos de retorno do banco, identificação automática dos pagamentos e baixa das cobranças. Baixa manual e reenvio de boletos para os casos especiais.",
+        group: "Financeiro",
+        title: "Contas a pagar",
+        text: "Cadastro das contas da empresa, filtros por situação de pagamento e por data, e gráficos para acompanhar os compromissos de forma rápida.",
       },
       {
-        title: "Arquitetura para crescer",
-        text: "Base em Laravel e Vue.js preparada para receber novos módulos e setores da empresa dentro da mesma plataforma.",
+        group: "Infraestrutura",
+        title: "Chamados e ordens de serviço",
+        text: "Abertura, acompanhamento e encerramento dos chamados e das ordens de serviço de cada cliente.",
+      },
+      {
+        group: "Infraestrutura",
+        title: "Viagens técnicas",
+        text: "Controle das viagens da equipe técnica para atendimento presencial aos clientes.",
+      },
+      {
+        group: "Infraestrutura",
+        title: "Backups dos clientes",
+        text: "Painel para acompanhar a situação dos backups de cada cliente e agir rápido quando algo falha.",
       },
     ],
-    role: "Desenvolvimento full-stack do módulo financeiro: modelagem das regras de negócio, integrações bancárias, automações e telas administrativas.",
+    role: "Desenvolvimento full-stack dos módulos financeiro e de infraestrutura: regras de negócio, integrações bancárias, automações, painéis e telas administrativas, sobre uma base em Laravel e Vue.js pronta para receber novos setores.",
     result:
-      "O ciclo de cobrança, da emissão do boleto à baixa do pagamento, passou a rodar dentro do sistema, com menos trabalho manual e menos risco de erro na conferência.",
+      "Cobrança, pagamentos e atendimento técnico passaram a ser controlados no mesmo sistema, com menos trabalho manual, menos risco de erro e uma visão rápida da situação financeira e dos clientes.",
   },
   {
     slug: "habilitacao-casamento",

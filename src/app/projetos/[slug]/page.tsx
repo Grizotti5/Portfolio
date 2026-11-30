@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { caseStudies } from "@/data/projects";
+import { caseStudies, type Project } from "@/data/projects";
 import { Icon } from "@/components/Icons";
 import { mockups } from "@/components/Mockups";
 import { PrimaryContactButton } from "@/components/Buttons";
@@ -30,6 +30,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       images: [{ url: "/opengraph-image.png", width: 1200, height: 630 }],
     },
   };
+}
+
+type SolutionItem = NonNullable<Project["solution"]>[number];
+
+/** Agrupa os itens de "O que foi feito" pelo campo `group`, mantendo a ordem. */
+function groupSolution(items: SolutionItem[]): [string, SolutionItem[]][] {
+  const groups = new Map<string, SolutionItem[]>();
+  for (const item of items) {
+    const key = item.group ?? "";
+    groups.set(key, [...(groups.get(key) ?? []), item]);
+  }
+  return [...groups.entries()];
 }
 
 function Block({ title, children }: { title: string; children: React.ReactNode }) {
@@ -95,11 +107,20 @@ export default async function CaseStudyPage({ params }: Props) {
 
         {p.solution && (
           <Block title="O que foi feito">
-            <div className="grid gap-4 sm:grid-cols-2">
-              {p.solution.map((s) => (
-                <div key={s.title} className="rounded-2xl border border-line bg-surface p-5">
-                  <h3 className="font-display font-semibold">{s.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted">{s.text}</p>
+            <div className="space-y-8">
+              {groupSolution(p.solution).map(([group, items]) => (
+                <div key={group || "itens"}>
+                  {group && (
+                    <h3 className="mb-3 text-sm font-semibold uppercase tracking-[0.16em] text-accent-2">{group}</h3>
+                  )}
+                  <div className={`grid gap-4 ${items.length === 3 ? "md:grid-cols-3" : "sm:grid-cols-2"}`}>
+                    {items.map((s) => (
+                      <div key={s.title} className="rounded-2xl border border-line bg-surface p-5">
+                        <h4 className="font-display font-semibold">{s.title}</h4>
+                        <p className="mt-2 text-sm leading-relaxed text-muted">{s.text}</p>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               ))}
             </div>

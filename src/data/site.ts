@@ -19,7 +19,7 @@ export const site = {
     "Crio sistemas sob medida, painéis administrativos e integrações, como boletos e conciliação bancária, que tiram trabalho manual da sua operação. Também faço sites profissionais rápidos e responsivos.",
 
   bio: [
-    "Sou desenvolvedora full-stack e trabalho com sistemas que rodam no dia a dia de empresas: módulos financeiros com geração de boletos, remessa e retorno bancário, plataformas de gestão e portais para clientes.",
+    "Sou desenvolvedora full-stack e trabalho com sistemas que rodam no dia a dia de empresas: módulos financeiros com boletos, conciliação bancária e contas a pagar, painéis de chamados e ordens de serviço, plataformas de gestão e portais para clientes.",
     "Gosto de entender o processo antes de escrever código. Meu foco é entregar sistemas que reduzem trabalho manual, são fáceis de usar e podem crescer junto com o negócio.",
   ],
 
