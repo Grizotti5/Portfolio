@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #070a13;
+  --color-surface: #0e1322;
+  --color-surface-2: #141a2d;
+  --color-line: #222a40;
+  --color-ink: #eef1f8;
+  --color-muted: #a3acc4;
+  --color-accent: #9b6bff;
+  --color-accent-2: #22d3ee;
+  --color-whatsapp: #25d366;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-poppins), var(--font-inter), ui-sans-serif, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Brilho discreto no topo da página, herdado da identidade do site anterior */
+.page-glow {
+  background:
+    radial-gradient(60rem 30rem at 15% -10%, rgb(155 107 255 / 0.18), transparent 60%),
+    radial-gradient(50rem 28rem at 95% 0%, rgb(34 211 238 / 0.10), transparent 60%);
+}
+
+.text-gradient {
+  background: linear-gradient(120deg, var(--color-accent), var(--color-accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent-2);
+  outline-offset: 3px;
+  border-radius: 6px;
+}

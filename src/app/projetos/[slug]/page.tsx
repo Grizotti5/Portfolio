@@ -1,0 +1,136 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import { caseStudies } from "@/data/projects";
+import { Icon } from "@/components/Icons";
+import { PrimaryContactButton } from "@/components/Buttons";
+
+type Props = { params: Promise<{ slug: string }> };
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return caseStudies.map((p) => ({ slug: p.slug }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const p = caseStudies.find((c) => c.slug === slug);
+  if (!p) return {};
+  return {
+    title: p.title,
+    description: p.summary,
+    alternates: { canonical: `/projetos/${p.slug}` },
+    openGraph: {
+      title: p.title,
+      description: p.summary,
+      url: `/projetos/${p.slug}`,
+      images: [{ url: "/opengraph-image.png", width: 1200, height: 630 }],
+    },
+  };
+}
+
+function Block({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <section className="border-t border-line py-10">
+      <h2 className="mb-4 font-display text-2xl font-semibold">{title}</h2>
+      {children}
+    </section>
+  );
+}
+
+export default async function CaseStudyPage({ params }: Props) {
+  const { slug } = await params;
+  const index = caseStudies.findIndex((c) => c.slug === slug);
+  if (index === -1) notFound();
+  const p = caseStudies[index];
+  const next = caseStudies[(index + 1) % caseStudies.length];
+
+  return (
+    <article className="page-glow pt-28 pb-20 sm:pt-32">
+      <div className="mx-auto max-w-3xl px-4 sm:px-6">
+        <Link href="/#projetos" className="inline-flex items-center gap-2 text-sm text-muted hover:text-ink">
+          <ArrowLeft className="size-4" aria-hidden="true" /> Voltar aos projetos
+        </Link>
+
+        <header className="mt-8 pb-10">
+          <div className="mb-5 inline-flex rounded-xl bg-accent/15 p-3 text-accent">
+            <Icon name={p.icon} className="size-7" />
+          </div>
+          <p className="text-sm font-medium uppercase tracking-[0.16em] text-accent-2">{p.kicker}</p>
+          <h1 className="mt-2 font-display text-3xl font-bold leading-tight sm:text-5xl">{p.title}</h1>
+          <p className="mt-5 text-lg leading-relaxed text-muted">{p.summary}</p>
+          <ul className="mt-6 flex flex-wrap gap-2" aria-label="Tecnologias">
+            {p.techs.map((t) => (
+              <li key={t} className="rounded-md border border-line bg-surface px-2.5 py-1 text-sm text-muted">
+                {t}
+              </li>
+            ))}
+          </ul>
+        </header>
+
+        {p.context && (
+          <Block title="Contexto">
+            <p className="leading-relaxed text-muted">{p.context}</p>
+          </Block>
+        )}
+
+        {p.problem && (
+          <Block title="O problema">
+            <p className="leading-relaxed text-muted">{p.problem}</p>
+          </Block>
+        )}
+
+        {p.solution && (
+          <Block title="O que foi feito">
+            <div className="grid gap-4 sm:grid-cols-2">
+              {p.solution.map((s) => (
+                <div key={s.title} className="rounded-2xl border border-line bg-surface p-5">
+                  <h3 className="font-display font-semibold">{s.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted">{s.text}</p>
+                </div>
+              ))}
+            </div>
+            {p.role && (
+              <p className="mt-6 leading-relaxed text-muted">
+                <strong className="text-ink">Minha atuação:</strong> {p.role}
+              </p>
+            )}
+          </Block>
+        )}
+
+        {p.result && (
+          <Block title="Resultado">
+            <p className="leading-relaxed text-muted">{p.result}</p>
+          </Block>
+        )}
+
+        <p className="border-t border-line pt-8 text-sm text-muted">
+          Sistema corporativo: nome da empresa, código e dados reais foram omitidos por confidencialidade.
+        </p>
+
+        <div className="mt-12 flex flex-col gap-6 rounded-2xl border border-line bg-surface p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+          <div>
+            <p className="font-display text-xl font-semibold">Precisa de algo parecido?</p>
+            <p className="mt-1 text-muted">Me conte sobre o seu processo e eu proponho uma solução.</p>
+          </div>
+          <PrimaryContactButton className="shrink-0" />
+        </div>
+
+        {next.slug !== p.slug && (
+          <Link
+            href={`/projetos/${next.slug}`}
+            className="mt-8 flex items-center justify-between rounded-2xl border border-line p-6 transition-colors hover:border-muted/40"
+          >
+            <span>
+              <span className="block text-sm text-muted">Próximo estudo de caso</span>
+              <span className="font-display text-lg font-semibold">{next.title}</span>
+            </span>
+            <ArrowRight className="size-5 text-accent-2" aria-hidden="true" />
+          </Link>
+        )}
+      </div>
+    </article>
+  );
+}

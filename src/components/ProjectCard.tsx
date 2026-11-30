@@ -1,0 +1,108 @@
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import type { Project } from "@/data/projects";
+import { Icon } from "./Icons";
+
+function Cover({ project, large }: { project: Project; large?: boolean }) {
+  if (project.image) {
+    return (
+      <Image
+        src={project.image}
+        alt={`Página inicial do projeto ${project.title}`}
+        width={1200}
+        height={750}
+        sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+        className="aspect-[16/10] w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
+      />
+    );
+  }
+  return (
+    <div
+      className={`relative flex w-full items-center justify-center overflow-hidden bg-linear-to-br from-accent/25 via-surface-2 to-accent-2/15 ${
+        large ? "h-44 sm:h-56 lg:h-full lg:min-h-72" : "h-36"
+      }`}
+    >
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgb(255_255_255/0.08),transparent_50%)]" />
+      <Icon name={project.icon} className={`${large ? "size-16" : "size-12"} text-ink/85`} strokeWidth={1.5} />
+    </div>
+  );
+}
+
+function Techs({ techs }: { techs: string[] }) {
+  return (
+    <ul className="mt-5 flex flex-wrap gap-2" aria-label="Tecnologias">
+      {techs.map((t) => (
+        <li key={t} className="rounded-md border border-line bg-bg/40 px-2.5 py-1 text-xs text-muted">
+          {t}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function Actions({ project }: { project: Project }) {
+  if (!project.caseStudy && !project.liveUrl) return null;
+  return (
+    <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold">
+      {project.caseStudy && (
+        <Link href={`/projetos/${project.slug}`} className="inline-flex items-center gap-1.5 text-accent-2 hover:underline">
+          Ver estudo de caso <ArrowRight className="size-4" aria-hidden="true" />
+        </Link>
+      )}
+      {project.liveUrl && (
+        <a
+          href={project.liveUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1.5 text-accent-2 hover:underline"
+        >
+          Ver site ao vivo <ArrowUpRight className="size-4" aria-hidden="true" />
+          <span className="sr-only">(abre em nova aba)</span>
+        </a>
+      )}
+    </div>
+  );
+}
+
+const card = "group overflow-hidden rounded-2xl border border-line bg-surface transition-colors hover:border-muted/40";
+
+/** Cartão grande, usado nos projetos principais. */
+export function FeaturedProjectCard({ project }: { project: Project }) {
+  return (
+    <article className={`${card} grid lg:grid-cols-[2fr_3fr]`}>
+      <Cover project={project} large />
+      <div className="p-6 sm:p-8">
+        <p className="text-xs font-medium uppercase tracking-[0.16em] text-accent-2">{project.kicker}</p>
+        <h3 className="mt-2 font-display text-2xl font-semibold">{project.title}</h3>
+        <p className="mt-3 leading-relaxed text-muted">{project.summary}</p>
+        <Techs techs={project.techs} />
+        <Actions project={project} />
+      </div>
+    </article>
+  );
+}
+
+export function ProjectCard({ project }: { project: Project }) {
+  return (
+    <article className={`${card} flex flex-col`}>
+      <div className="relative">
+        <Cover project={project} />
+        {project.category === "demo" && (
+          <span className="absolute right-3 top-3 rounded-full border border-white/20 bg-bg/75 px-3 py-1 text-xs font-medium backdrop-blur">
+            Demonstração
+          </span>
+        )}
+      </div>
+      <div className="flex flex-1 flex-col p-6">
+        <p className="text-xs font-medium uppercase tracking-[0.16em] text-accent-2">{project.kicker}</p>
+        <h3 className="mt-2 font-display text-lg font-semibold">{project.title}</h3>
+        <p className="mt-2 text-sm leading-relaxed text-muted">{project.summary}</p>
+        <div className="mt-auto">
+          <Techs techs={project.techs} />
+          <Actions project={project} />
+        </div>
+      </div>
+    </article>
+  );
+}
