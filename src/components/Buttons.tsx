@@ -6,7 +6,7 @@ const base =
   "inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-all";
 
 export const buttonStyles = {
-  primary: `${base} bg-linear-to-r from-accent to-accent-2 text-bg hover:brightness-110`,
+  primary: `${base} bg-linear-to-r from-accent to-accent-2 text-on-accent hover:brightness-110`,
   whatsapp: `${base} bg-whatsapp text-[#05230f] hover:brightness-110`,
   ghost: `${base} border border-line bg-surface/60 text-ink hover:border-muted/60 hover:bg-surface`,
 };

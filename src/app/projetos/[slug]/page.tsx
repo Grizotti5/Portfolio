@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { caseStudies } from "@/data/projects";
 import { Icon } from "@/components/Icons";
+import { mockups } from "@/components/Mockups";
 import { PrimaryContactButton } from "@/components/Buttons";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -46,6 +47,7 @@ export default async function CaseStudyPage({ params }: Props) {
   if (index === -1) notFound();
   const p = caseStudies[index];
   const next = caseStudies[(index + 1) % caseStudies.length];
+  const Mockup = mockups[p.slug];
 
   return (
     <article className="page-glow pt-28 pb-20 sm:pt-32">
@@ -68,6 +70,15 @@ export default async function CaseStudyPage({ params }: Props) {
               </li>
             ))}
           </ul>
+          {Mockup && (
+            <div className="relative mt-10 flex items-center justify-center overflow-hidden rounded-2xl border border-line bg-linear-to-br from-accent/30 via-surface-2 to-accent-2/20 px-6 py-10 sm:py-14">
+              <div className="bg-grid absolute inset-0 opacity-60" aria-hidden="true" />
+              <div className="theme-dark relative w-full max-w-md" aria-hidden="true">
+                <Mockup />
+              </div>
+              <span className="absolute bottom-2 right-3 text-[10px] uppercase tracking-widest text-muted/80">Ilustração</span>
+            </div>
+          )}
         </header>
 
         {p.context && (

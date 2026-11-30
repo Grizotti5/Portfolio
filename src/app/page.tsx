@@ -29,7 +29,8 @@ export default function Home() {
     <>
       {/* Topo */}
       <section id="inicio" className="page-glow relative overflow-hidden pt-28 pb-16 sm:pt-36 sm:pb-24">
-        <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 lg:gap-12 sm:px-6 lg:grid-cols-[1.4fr_1fr]">
+        <div className="bg-grid pointer-events-none absolute inset-0 opacity-50" aria-hidden="true" />
+        <div className="relative mx-auto grid max-w-6xl items-center gap-8 px-4 lg:gap-12 sm:px-6 lg:grid-cols-[1.4fr_1fr]">
           <div>
             <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-line bg-surface/60 px-3 py-1 text-xs font-medium text-muted">
               <span className="size-2 rounded-full bg-whatsapp" aria-hidden="true" />
@@ -48,6 +49,14 @@ export default function Home() {
                 Ver projetos <ArrowDown className="size-4" aria-hidden="true" />
               </a>
             </div>
+            <ul className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted" aria-label="Principais tecnologias">
+              {["Laravel", "Vue.js", "Next.js", "PHP", "MySQL", "Tailwind CSS"].map((t, i) => (
+                <li key={t} className="flex items-center gap-5">
+                  {i > 0 && <span className="size-1 rounded-full bg-line" aria-hidden="true" />}
+                  {t}
+                </li>
+              ))}
+            </ul>
           </div>
           <div className="order-first w-28 sm:w-40 lg:order-none lg:mx-auto lg:w-full lg:max-w-sm">
             <div className="rounded-full bg-linear-to-br from-accent to-accent-2 p-1 shadow-[0_0_60px_-10px_rgb(155_107_255/0.5)]">
@@ -73,8 +82,8 @@ export default function Home() {
       >
         <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {services.map((s) => (
-            <li key={s.title} className="rounded-2xl border border-line bg-surface p-6">
-              <div className="mb-5 inline-flex rounded-xl bg-accent/15 p-3 text-accent">
+            <li key={s.title} className="card-glow reveal rounded-2xl border border-line bg-surface p-6">
+              <div className="mb-5 inline-flex rounded-xl bg-linear-to-br from-accent/25 to-accent-2/15 p-3 text-accent-2 ring-1 ring-line">
                 <Icon name={s.icon} className="size-6" />
               </div>
               <h3 className="font-display text-lg font-semibold">{s.title}</h3>

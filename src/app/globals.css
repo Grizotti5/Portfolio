@@ -1,18 +1,76 @@
 @import "tailwindcss";
 
-@theme {
-  --color-bg: #070a13;
-  --color-surface: #0e1322;
-  --color-surface-2: #141a2d;
-  --color-line: #222a40;
-  --color-ink: #eef1f8;
-  --color-muted: #a3acc4;
-  --color-accent: #9b6bff;
-  --color-accent-2: #22d3ee;
+/* `dark:` segue o tema escolhido (atributo data-theme no <html>) */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Cores do Tailwind apontam para variáveis que mudam com o tema */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-on-accent: var(--on-accent);
   --color-whatsapp: #25d366;
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-poppins), var(--font-inter), ui-sans-serif, sans-serif;
+}
+
+/* Tema claro */
+:root {
+  color-scheme: light;
+  --bg: #f6f7fb;
+  --surface: #ffffff;
+  --surface-2: #eceff7;
+  --line: #dde2ee;
+  --ink: #0d1224;
+  --muted: #4d5672;
+  --accent: #7c3aed;
+  --accent-2: #0e7490;
+  --on-accent: #ffffff;
+  --grid-line: rgb(13 18 36 / 0.06);
+  --glow-1: rgb(124 58 237 / 0.12);
+  --glow-2: rgb(14 116 144 / 0.08);
+}
+
+/* Tema escuro: usado quando escolhido, ou quando o sistema está escuro e nada foi escolhido */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #070a13;
+    --surface: #0e1322;
+    --surface-2: #141a2d;
+    --line: #222a40;
+    --ink: #eef1f8;
+    --muted: #a3acc4;
+    --accent: #9b6bff;
+    --accent-2: #22d3ee;
+    --on-accent: #070a13;
+    --grid-line: rgb(255 255 255 / 0.05);
+    --glow-1: rgb(155 107 255 / 0.18);
+    --glow-2: rgb(34 211 238 / 0.10);
+  }
+}
+
+:root[data-theme="dark"],
+.theme-dark {
+  color-scheme: dark;
+  --bg: #070a13;
+  --surface: #0e1322;
+  --surface-2: #141a2d;
+  --line: #222a40;
+  --ink: #eef1f8;
+  --muted: #a3acc4;
+  --accent: #9b6bff;
+  --accent-2: #22d3ee;
+  --on-accent: #070a13;
+  --grid-line: rgb(255 255 255 / 0.05);
+  --glow-1: rgb(155 107 255 / 0.18);
+  --glow-2: rgb(34 211 238 / 0.10);
 }
 
 html {
@@ -33,28 +91,86 @@ html {
 }
 
 body {
-  background: var(--color-bg);
-  color: var(--color-ink);
+  background: var(--bg);
+  color: var(--ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 /* Brilho discreto no topo da página, herdado da identidade do site anterior */
 .page-glow {
   background:
-    radial-gradient(60rem 30rem at 15% -10%, rgb(155 107 255 / 0.18), transparent 60%),
-    radial-gradient(50rem 28rem at 95% 0%, rgb(34 211 238 / 0.10), transparent 60%);
+    radial-gradient(60rem 30rem at 15% -10%, var(--glow-1), transparent 60%),
+    radial-gradient(50rem 28rem at 95% 0%, var(--glow-2), transparent 60%);
 }
 
 .text-gradient {
-  background: linear-gradient(120deg, var(--color-accent), var(--color-accent-2));
+  background: linear-gradient(120deg, var(--accent), var(--accent-2));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
+/* Grade sutil de fundo */
+.bg-grid {
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+}
+
+/* Cartões: borda em degradê que aparece ao passar o mouse */
+.card-glow {
+  position: relative;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card-glow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, var(--accent), transparent 40%, transparent 60%, var(--accent-2));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+.card-glow:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 50px -20px var(--glow-1);
+}
+.card-glow:hover::after {
+  opacity: 1;
+}
+
+/* Entrada suave ao rolar (só em navegadores com suporte e sem preferência por menos movimento) */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 30%;
+    }
+  }
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    translate: 0 24px;
+  }
+  to {
+    opacity: 1;
+    translate: none;
+  }
+}
+
 :focus-visible {
-  outline: 2px solid var(--color-accent-2);
+  outline: 2px solid var(--accent-2);
   outline-offset: 3px;
   border-radius: 6px;
 }

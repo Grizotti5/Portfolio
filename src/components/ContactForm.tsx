@@ -82,7 +82,7 @@ export function ContactForm() {
         )}
       </button>
 
-      <p role="alert" className="min-h-5 text-sm text-red-400">
+      <p role="alert" className="min-h-5 text-sm text-red-600 dark:text-red-400">
         {status === "error" && "Não foi possível enviar agora. Tente de novo ou use um dos contatos ao lado."}
       </p>
     </form>

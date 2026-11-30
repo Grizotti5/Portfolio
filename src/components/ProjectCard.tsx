@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import type { Project } from "@/data/projects";
 import { Icon } from "./Icons";
+import { mockups } from "./Mockups";
 
 function Cover({ project, large }: { project: Project; large?: boolean }) {
   if (project.image) {
@@ -17,14 +18,28 @@ function Cover({ project, large }: { project: Project; large?: boolean }) {
       />
     );
   }
+  const Mockup = mockups[project.slug];
   return (
     <div
-      className={`relative flex w-full items-center justify-center overflow-hidden bg-linear-to-br from-accent/25 via-surface-2 to-accent-2/15 ${
-        large ? "h-44 sm:h-56 lg:h-full lg:min-h-72" : "h-36"
+      className={`relative flex w-full items-center justify-center overflow-hidden bg-linear-to-br from-accent/30 via-surface-2 to-accent-2/20 ${
+        Mockup ? (large ? "min-h-64 p-6 sm:p-10 lg:h-full" : "min-h-52 p-6 sm:px-10") : large ? "h-44 sm:h-56 lg:h-full lg:min-h-72" : "h-36"
       }`}
     >
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgb(255_255_255/0.08),transparent_50%)]" />
-      <Icon name={project.icon} className={`${large ? "size-16" : "size-12"} text-ink/85`} strokeWidth={1.5} />
+      <div className="bg-grid absolute inset-0 opacity-60" aria-hidden="true" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgb(255_255_255/0.10),transparent_55%)]" />
+      {Mockup ? (
+        <>
+          <div
+            className="theme-dark relative w-full max-w-sm transition-transform duration-500 group-hover:-translate-y-1"
+            aria-hidden="true"
+          >
+            <Mockup />
+          </div>
+          <span className="absolute bottom-2 right-3 text-[10px] uppercase tracking-widest text-muted/80">Ilustração</span>
+        </>
+      ) : (
+        <Icon name={project.icon} className={`${large ? "size-16" : "size-12"} relative text-ink/85`} strokeWidth={1.5} />
+      )}
     </div>
   );
 }
@@ -65,7 +80,7 @@ function Actions({ project }: { project: Project }) {
   );
 }
 
-const card = "group overflow-hidden rounded-2xl border border-line bg-surface transition-colors hover:border-muted/40";
+const card = "card-glow reveal group overflow-hidden rounded-2xl border border-line bg-surface";
 
 /** Cartão grande, usado nos projetos principais. */
 export function FeaturedProjectCard({ project }: { project: Project }) {
@@ -89,7 +104,7 @@ export function ProjectCard({ project }: { project: Project }) {
       <div className="relative">
         <Cover project={project} />
         {project.category === "demo" && (
-          <span className="absolute right-3 top-3 rounded-full border border-white/20 bg-bg/75 px-3 py-1 text-xs font-medium backdrop-blur">
+          <span className="absolute right-3 top-3 rounded-full border border-line bg-bg/80 px-3 py-1 text-xs font-medium text-ink backdrop-blur">
             Demonstração
           </span>
         )}

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
+import { ThemeToggle } from "./ThemeToggle";
 
 const links = [
   { href: "/#inicio", label: "Início" },
@@ -47,7 +48,7 @@ export function Header() {
           Carolina <span className="text-gradient">Grizotti</span>
         </Link>
 
-        <nav aria-label="Principal" className="hidden md:block">
+        <nav aria-label="Principal" className="ml-auto mr-6 hidden md:block">
           <ul className="flex items-center gap-8 text-sm text-muted">
             {links.map((l) => (
               <li key={l.href}>
@@ -59,6 +60,8 @@ export function Header() {
           </ul>
         </nav>
 
+        <div className="flex items-center gap-2">
+        <ThemeToggle />
         <button
           type="button"
           className="-mr-2 rounded-md p-2 text-ink md:hidden"
@@ -69,6 +72,7 @@ export function Header() {
         >
           {open ? <X className="size-6" /> : <Menu className="size-6" />}
         </button>
+        </div>
       </div>
 
       {open && (
