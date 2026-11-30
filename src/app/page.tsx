@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowDown, Mail } from "lucide-react";
+import { ArrowDown, Mail, MessageCircle } from "lucide-react";
 import { services, site, skills, whatsappUrl } from "@/data/site";
 import { projects } from "@/data/projects";
 import { Section } from "@/components/Section";
@@ -166,7 +166,7 @@ export default function Home() {
             {wa && (
               <li>
                 <a href={wa} target="_blank" rel="noopener noreferrer" className={`${buttonStyles.whatsapp} w-full justify-start`}>
-                  WhatsApp
+                  <MessageCircle className="size-4" aria-hidden="true" /> WhatsApp {site.contact.whatsappDisplay}
                 </a>
               </li>
             )}

@@ -25,10 +25,12 @@ export const site = {
 
   contact: {
     /** Somente números, com DDI e DDD. Ex.: "5511999999999" */
-    whatsapp: "",
+    whatsapp: "5514996906687",
+    /** Como o número aparece escrito no site. */
+    whatsappDisplay: "(14) 99690-6687",
     whatsappMessage:
       "Olá, Carolina! Vi seu portfólio e gostaria de conversar sobre um projeto.",
-    email: "",
+    email: "carolinagrizotti5@gmail.com",
     /** Endpoint do Formspree (plano gratuito) que já era usado no site anterior. */
     formspree: "https://formspree.io/f/mzzkeqzg",
     linkedin: "https://www.linkedin.com/in/carolina-grizotti",
