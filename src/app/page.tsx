@@ -166,7 +166,7 @@ export default function Home() {
             {wa && (
               <li>
                 <a href={wa} target="_blank" rel="noopener noreferrer" className={`${buttonStyles.whatsapp} w-full justify-start`}>
-                  <MessageCircle className="size-4" aria-hidden="true" /> WhatsApp {site.contact.whatsappDisplay}
+                  <MessageCircle className="size-4" aria-hidden="true" /> WhatsApp
                 </a>
               </li>
             )}
