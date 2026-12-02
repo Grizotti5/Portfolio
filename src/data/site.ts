@@ -13,8 +13,8 @@ export const site = {
 
   role: "Desenvolvedora Full-Stack",
   /** O título do topo é headline + headlineHighlight (este em destaque colorido). */
-  headline: "Sistemas web",
-  headlineHighlight: "e automações para empresas",
+  headline: "Sistemas web e automações",
+  headlineHighlight: "para empresas.",
   subheadline:
     "Crio sistemas sob medida, painéis administrativos e integrações, como boletos e conciliação bancária, que tiram trabalho manual da sua operação. Também faço sites profissionais rápidos e responsivos.",
 
@@ -61,6 +61,26 @@ export const services = [
     icon: "wrench",
     title: "Manutenção e melhorias",
     text: "Correções, novas funcionalidades e ajustes de regras de negócio em sistemas que já estão no ar.",
+  },
+] as const;
+
+/** Etapas mostradas na seção "Como eu trabalho". */
+export const workflow = [
+  {
+    title: "Conversa inicial",
+    text: "Entendo o seu processo, o que hoje é manual e onde o sistema ou o site precisa chegar.",
+  },
+  {
+    title: "Proposta clara",
+    text: "Escopo, etapas, prazo e investimento por escrito, antes de qualquer linha de código.",
+  },
+  {
+    title: "Entregas por etapa",
+    text: "Você acompanha o projeto funcionando desde cedo e ajusta o rumo sem surpresas no final.",
+  },
+  {
+    title: "Publicação e suporte",
+    text: "Coloco no ar, treino quem vai usar e sigo disponível para melhorias e manutenção.",
   },
 ] as const;
 

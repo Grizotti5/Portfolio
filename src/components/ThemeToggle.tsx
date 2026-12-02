@@ -32,5 +32,5 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
   );
 }
 
-/** Roda antes da página aparecer, para aplicar o tema salvo ou o do sistema. */
-export const themeScript = `(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}})();`;
+/** Roda antes da página aparecer: aplica o tema salvo ou, se não houver, o escuro. */
+export const themeScript = `(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t='dark'}document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='dark'}})();`;

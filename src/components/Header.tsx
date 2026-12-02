@@ -9,6 +9,7 @@ const links = [
   { href: "/#inicio", label: "Início" },
   { href: "/#servicos", label: "Serviços" },
   { href: "/#projetos", label: "Projetos" },
+  { href: "/#processo", label: "Processo" },
   { href: "/#sobre", label: "Sobre" },
   { href: "/#contato", label: "Contato" },
 ];
@@ -32,20 +33,28 @@ export function Header() {
   }, [open]);
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-colors ${
-        scrolled || open ? "border-b border-line bg-bg/85 backdrop-blur-md" : "border-b border-transparent"
-      }`}
-    >
+    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3">
       <a
         href="#conteudo"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:rounded-md focus:bg-surface focus:px-4 focus:py-2"
       >
         Pular para o conteúdo
       </a>
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-        <Link href="/" className="font-display text-base font-semibold tracking-wide">
-          Carolina <span className="text-gradient">Grizotti</span>
+      <div
+        className={`mx-auto max-w-6xl rounded-2xl border transition-[background-color,border-color,box-shadow] duration-300 ${
+          scrolled || open
+            ? "border-line bg-bg/70 shadow-[0_10px_40px_-12px_rgb(0_0_0/0.5)] backdrop-blur-xl"
+            : "border-transparent"
+        }`}
+      >
+      <div className="flex h-14 items-center justify-between px-4">
+        <Link href="/" className="flex items-center gap-2.5 font-display text-base font-semibold tracking-[-0.01em]">
+          <span className="flex size-8 items-center justify-center rounded-lg bg-linear-to-br from-accent to-accent-2 font-mono text-xs font-medium text-white" aria-hidden="true">
+            CG
+          </span>
+          <span>
+            Carolina <span className="serif-i text-gradient text-lg">Grizotti</span>
+          </span>
         </Link>
 
         <nav aria-label="Principal" className="ml-auto mr-6 hidden md:block">
@@ -77,7 +86,7 @@ export function Header() {
 
       {open && (
         <nav id="menu-mobile" aria-label="Principal" className="border-t border-line md:hidden">
-          <ul className="mx-auto flex max-w-6xl flex-col px-4 py-2">
+          <ul className="flex flex-col px-4 py-2">
             {links.map((l) => (
               <li key={l.href}>
                 <a
@@ -92,6 +101,7 @@ export function Header() {
           </ul>
         </nav>
       )}
+      </div>
     </header>
   );
 }

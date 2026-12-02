@@ -7,15 +7,28 @@ import { mockups } from "./Mockups";
 
 function Cover({ project, large }: { project: Project; large?: boolean }) {
   if (project.image) {
+    const host = project.liveUrl ? new URL(project.liveUrl).host : "";
     return (
-      <Image
-        src={project.image}
-        alt={`Página inicial do projeto ${project.title}`}
-        width={1200}
-        height={750}
-        sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-        className="aspect-[16/10] w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
-      />
+      <div className="bg-linear-to-br from-accent/25 via-surface-2 to-accent-2/20 px-5 pt-5">
+        <div className="overflow-hidden rounded-t-xl border border-b-0 border-line bg-surface shadow-[0_-10px_40px_-20px_rgb(0_0_0/0.35)] transition-transform duration-500 group-hover:-translate-y-1.5">
+          <div className="flex items-center gap-1.5 border-b border-line px-3 py-2" aria-hidden="true">
+            <span className="size-2 rounded-full bg-[#ff5f57]" />
+            <span className="size-2 rounded-full bg-[#febc2e]" />
+            <span className="size-2 rounded-full bg-[#28c840]" />
+            {host && (
+              <span className="ml-2 truncate rounded-md bg-bg/70 px-2 py-0.5 font-mono text-[10px] text-muted">{host}</span>
+            )}
+          </div>
+          <Image
+            src={project.image}
+            alt={`Página inicial do projeto ${project.title}`}
+            width={1200}
+            height={750}
+            sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+            className="aspect-[16/10] w-full object-cover object-top"
+          />
+        </div>
+      </div>
     );
   }
   const Mockup = mockups[project.slug];
@@ -102,7 +115,8 @@ function Actions({ project }: { project: Project }) {
   );
 }
 
-const card = "card-glow group overflow-hidden rounded-2xl border border-line bg-surface shadow-card";
+const card =
+  "spot reveal group overflow-hidden rounded-3xl border border-line bg-surface shadow-card transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_24px_50px_-24px_var(--glow-1)]";
 
 /** Cartão grande, usado nos projetos principais. */
 export function FeaturedProjectCard({ project }: { project: Project }) {
@@ -124,16 +138,16 @@ export function FeaturedProjectCard({ project }: { project: Project }) {
 export function ProjectCard({ project }: { project: Project }) {
   return (
     <article className={`${card} flex flex-col`}>
-      <div className="relative">
-        <Cover project={project} />
-        {project.category === "demo" && (
-          <span className="absolute right-3 top-3 rounded-full border border-line bg-bg/80 px-3 py-1 text-xs font-medium text-ink backdrop-blur">
-            Demonstração
-          </span>
-        )}
-      </div>
+      <Cover project={project} />
       <div className="flex flex-1 flex-col p-6">
-        <p className="text-xs font-medium uppercase tracking-[0.16em] text-accent-2">{project.kicker}</p>
+        <div className="flex items-center justify-between gap-3">
+          <p className="text-xs font-medium uppercase tracking-[0.16em] text-accent-2">{project.kicker}</p>
+          {project.category === "demo" && (
+            <span className="rounded-full border border-line bg-bg/60 px-2.5 py-0.5 text-[11px] font-medium text-muted">
+              Demonstração
+            </span>
+          )}
+        </div>
         <h3 className="mt-2 font-display text-lg font-semibold">{project.title}</h3>
         <p className="mt-2 text-sm leading-relaxed text-muted">{project.summary}</p>
         <div className="mt-auto">
