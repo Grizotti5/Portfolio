@@ -3,8 +3,8 @@
  *
  * - category "profissional": sistemas feitos no emprego (sem nome da empresa,
  *   sem código e sem dados reais).
- * - category "freelance": trabalhos reais para clientes. A seção só aparece
- *   no site quando houver pelo menos um projeto desta categoria.
+ * - category "freelance": trabalhos reais para clientes e parceiros. A seção
+ *   só aparece no site quando houver pelo menos um projeto desta categoria.
  * - category "demo": projetos demonstrativos (recebem o selo "Demonstração").
  *
  * Projetos com `caseStudy: true` ganham página própria em /projetos/<slug>.
@@ -18,9 +18,11 @@ export type Project = {
   /** Resumo do cartão (até ~60 palavras). */
   summary: string;
   /** Ícone mostrado quando não há imagem. */
-  icon: "banknote" | "rings" | "book" | "stamp" | "gem" | "scale" | "dumbbell" | "apple";
+  icon: "banknote" | "rings" | "book" | "stamp" | "gem" | "scale" | "dumbbell" | "apple" | "signature";
   image?: string;
   liveUrl?: string;
+  /** Cliente ou parceiro que pode ser citado, com link para o site dele. */
+  partner?: { name: string; url: string };
   techs: string[];
   caseStudy?: boolean;
   /** Conteúdo da página de caso. */
@@ -139,6 +141,72 @@ export const projects: Project[] = [
       "Plataforma para pedido, acompanhamento e entrega de certidões e documentos oficiais. Atuei na manutenção evolutiva: novas funcionalidades, correções, melhorias de interface e ajustes às regras de negócio.",
     icon: "stamp",
     techs: ["Next.js", "JavaScript", "Docker", "MySQL"],
+  },
+  {
+    slug: "assinador-digital",
+    category: "freelance",
+    title: "Assinador Digital A1 e A3",
+    kicker: "Assinatura digital",
+    summary:
+      "Sistema de assinatura digital com certificados A1 e A3. O usuário instala o assinador no computador e, pela página web, assina vários documentos de uma vez: PDFs com carimbo ou qualquer arquivo com o .p7s. Os documentos nunca saem do computador. Inclui painel administrativo com clientes ativos, assinaturas realizadas e valor a cobrar.",
+    icon: "signature",
+    partner: { name: "Cloud2M", url: "https://cloud2m.com.br/" },
+    techs: ["Node.js", "Express", "React", "MySQL", "JavaScript", "PKCS#11"],
+    caseStudy: true,
+    context:
+      "Projeto desenvolvido para a Cloud2M, parceira que oferece assinatura digital aos seus clientes com marca própria. O produto precisava funcionar com certificados A1 (arquivo) e A3 (token ou cartão) e dar à Cloud2M controle sobre o uso de cada cliente.",
+    problem:
+      "Assinar com certificado digital costuma depender de programas pesados, um documento por vez, e muitas soluções online exigem enviar o arquivo para um servidor. A Cloud2M precisava de algo simples para o cliente final, seguro para os documentos e com dados de uso para a cobrança.",
+    solution: [
+      {
+        group: "Assinador no computador",
+        title: "Instalador para Windows",
+        text: "O assinador roda como serviço do Windows e é atualizado por cima, sem perder os certificados. O instalador é gerado automaticamente a cada nova versão.",
+      },
+      {
+        group: "Assinador no computador",
+        title: "Certificados A1 e A3",
+        text: "Leitura de tokens e cartões A3 pelo padrão PKCS#11 e importação de certificados A1 (.pfx), guardados só no computador. A senha é pedida a cada assinatura.",
+      },
+      {
+        group: "Assinador no computador",
+        title: "PDF assinado e arquivo .p7s",
+        text: "PDFs assinados no padrão PAdES, com carimbo opcional na página. XML, Word, imagens e outros arquivos recebem a assinatura no arquivo .p7s.",
+      },
+      {
+        group: "Página de assinatura",
+        title: "Detecção do assinador",
+        text: "A página identifica se o assinador está instalado e funcionando. Se não estiver, oferece o download do instalador e continua sozinha assim que ele responde.",
+      },
+      {
+        group: "Página de assinatura",
+        title: "Vários documentos de uma vez",
+        text: "O usuário escolhe o certificado, arrasta os documentos e assina todos juntos, escolhendo o tipo de carimbo e a pasta onde salvar.",
+      },
+      {
+        group: "Página de assinatura",
+        title: "Documentos sempre no computador",
+        text: "A página conversa direto com o assinador instalado na máquina. O conteúdo dos documentos nunca é enviado para a internet.",
+      },
+      {
+        group: "Painel administrativo",
+        title: "Clientes e licenças",
+        text: "Cadastro de clientes, chaves de instalação e vínculo de cada assinador ao cadastro do cliente.",
+      },
+      {
+        group: "Painel administrativo",
+        title: "Assinaturas realizadas",
+        text: "Clientes ativos e quantidade de assinaturas por cliente e por máquina, com gráficos de uso.",
+      },
+      {
+        group: "Painel administrativo",
+        title: "Valor a cobrar",
+        text: "Cálculo automático do valor a cobrar de cada cliente a partir das assinaturas registradas.",
+      },
+    ],
+    role: "Desenvolvimento completo do produto: assinador local, página de assinatura, API central, painel administrativo, instalador para Windows e publicação.",
+    result:
+      "A Cloud2M passou a oferecer assinatura digital A1 e A3 com marca própria. O cliente assina vários documentos em poucos cliques sem enviar arquivos para a internet, e a Cloud2M acompanha o uso e a cobrança de cada cliente pelo painel.",
   },
   {
     slug: "grizotti-advogados",

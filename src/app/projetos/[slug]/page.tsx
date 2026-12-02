@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { caseStudies, type Project } from "@/data/projects";
 import { Icon } from "@/components/Icons";
 import { mockups } from "@/components/Mockups";
@@ -76,6 +76,17 @@ export default async function CaseStudyPage({ params }: Props) {
           <p className="text-sm font-medium uppercase tracking-[0.16em] text-accent-2">{p.kicker}</p>
           <h1 className="mt-2 font-display text-3xl font-bold leading-tight sm:text-5xl">{p.title}</h1>
           <p className="mt-5 text-lg leading-relaxed text-muted">{p.summary}</p>
+          {p.partner && (
+            <a
+              href={p.partner.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-accent-2 hover:underline"
+            >
+              Desenvolvido para {p.partner.name} <ArrowUpRight className="size-4" aria-hidden="true" />
+              <span className="sr-only">(abre em nova aba)</span>
+            </a>
+          )}
           <ul className="mt-6 flex flex-wrap gap-2" aria-label="Tecnologias">
             {p.techs.map((t) => (
               <li key={t} className="rounded-md border border-line bg-surface px-2.5 py-1 text-sm text-muted">
@@ -140,9 +151,11 @@ export default async function CaseStudyPage({ params }: Props) {
           </Block>
         )}
 
-        <p className="border-t border-line pt-8 text-sm text-muted">
-          Sistema corporativo: nome da empresa, código e dados reais foram omitidos por confidencialidade.
-        </p>
+        {p.category === "profissional" && (
+          <p className="border-t border-line pt-8 text-sm text-muted">
+            Sistema corporativo: nome da empresa, código e dados reais foram omitidos por confidencialidade.
+          </p>
+        )}
 
         <div className="mt-12 flex flex-col gap-6 rounded-2xl border border-line bg-surface p-6 shadow-card sm:flex-row sm:items-center sm:justify-between sm:p-8">
           <div>

@@ -1,4 +1,4 @@
-import { Check, Clock, FileText, Folder, Search } from "lucide-react";
+import { Check, Clock, FileText, Folder, Lock, Search, Usb } from "lucide-react";
 
 /*
  * Ilustrações de interface para os sistemas corporativos, que não podem ter
@@ -188,7 +188,51 @@ function DocumentoMockup() {
   );
 }
 
+function AssinadorMockup() {
+  const files: [string, string, string][] = [
+    ["contrato-prestacao.pdf", "PDF + carimbo", "green"],
+    ["proposta-comercial.pdf", "PDF + carimbo", "green"],
+    ["nota-fiscal.xml", ".p7s", "cyan"],
+  ];
+  return (
+    <Window title="Assinador digital">
+      <div className="mb-3 flex items-center justify-between gap-2">
+        <span className="flex items-center gap-1.5 text-[9px] font-medium text-emerald-300">
+          <span className="size-1.5 rounded-full bg-emerald-400" /> Assinador conectado
+        </span>
+        <span className="flex items-center gap-1 text-[9px] text-muted">
+          <Lock className="size-2.5" aria-hidden="true" /> arquivos só no seu PC
+        </span>
+      </div>
+      <div className="mb-3 flex items-center gap-2 rounded-lg border border-white/10 bg-white/[0.03] p-2">
+        <span className="flex size-6 items-center justify-center rounded-md bg-accent/20 text-accent">
+          <Usb className="size-3.5" aria-hidden="true" />
+        </span>
+        <span className="flex-1">
+          <span className="block text-[10px] font-medium text-ink">Certificado A3 · token</span>
+          <Bar w="55%" className="mt-1 h-1.5" />
+        </span>
+        <Pill tone="cyan">A1 · A3</Pill>
+      </div>
+      <ul className="mb-3 space-y-1.5">
+        {files.map(([name, kind, tone]) => (
+          <li key={name} className="flex items-center gap-2 rounded-md bg-white/[0.03] px-2 py-1.5">
+            <FileText className="size-3.5 shrink-0 text-accent-2" aria-hidden="true" />
+            <span className="flex-1 truncate text-[10px] text-ink">{name}</span>
+            <Pill tone={tone as keyof typeof pill}>{kind}</Pill>
+            <Check className="size-3 text-emerald-300" strokeWidth={3} aria-hidden="true" />
+          </li>
+        ))}
+      </ul>
+      <span className="block rounded-lg bg-linear-to-r from-accent to-accent-2 py-1.5 text-center text-[10px] font-semibold text-bg">
+        Assinar 3 documentos
+      </span>
+    </Window>
+  );
+}
+
 export const mockups: Partial<Record<string, () => React.JSX.Element>> = {
+  "assinador-digital": AssinadorMockup,
   "erp-financeiro": ErpMockup,
   "habilitacao-casamento": CasamentoMockup,
   "portal-documentacao": PortalMockup,

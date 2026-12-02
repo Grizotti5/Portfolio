@@ -18,7 +18,7 @@ const stack = ["Laravel", "Vue.js", "Next.js", "PHP", "MySQL", "Tailwind CSS", "
 
 /** Números tirados dos próprios dados do portfólio (sem nada inventado). */
 const stats = [
-  { value: String(projects.filter((p) => p.category === "profissional").length), label: "sistemas em produção em empresas" },
+  { value: String(projects.filter((p) => p.category !== "demo").length), label: "sistemas em produção em empresas e parceiros" },
   { value: String(demos.length), label: "sites demonstrativos no ar" },
   { value: "Full-stack", label: "do banco de dados à interface" },
 ];
@@ -212,10 +212,10 @@ export default function Home() {
 
         {freelance.length > 0 && (
           <>
-            <SubHeading title="Projetos freelance" text="Trabalhos entregues para clientes." />
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <SubHeading title="Projetos para parceiros" text="Produtos completos entregues para clientes e parceiros, em uso real." />
+            <div className="flex flex-col gap-6">
               {freelance.map((p) => (
-                <ProjectCard key={p.slug} project={p} />
+                <FeaturedProjectCard key={p.slug} project={p} />
               ))}
             </div>
           </>

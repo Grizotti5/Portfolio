@@ -8,6 +8,7 @@ import {
   Heart,
   LayoutDashboard,
   Scale,
+  Signature,
   Stamp,
   Wrench,
   type LucideProps,
@@ -25,6 +26,7 @@ const map = {
   scale: Scale,
   dumbbell: Dumbbell,
   apple: Apple,
+  signature: Signature,
 } as const;
 
 export type IconName = keyof typeof map;

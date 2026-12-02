@@ -92,7 +92,7 @@ export function Metrics({ metrics, size = "sm" }: { metrics?: Project["metrics"]
 }
 
 function Actions({ project }: { project: Project }) {
-  if (!project.caseStudy && !project.liveUrl) return null;
+  if (!project.caseStudy && !project.liveUrl && !project.partner) return null;
   return (
     <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold">
       {project.caseStudy && (
@@ -108,6 +108,17 @@ function Actions({ project }: { project: Project }) {
           className="inline-flex items-center gap-1.5 text-accent-2 hover:underline"
         >
           Ver site ao vivo <ArrowUpRight className="size-4" aria-hidden="true" />
+          <span className="sr-only">(abre em nova aba)</span>
+        </a>
+      )}
+      {project.partner && (
+        <a
+          href={project.partner.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1.5 text-muted hover:text-ink hover:underline"
+        >
+          Parceiro: {project.partner.name} <ArrowUpRight className="size-4" aria-hidden="true" />
           <span className="sr-only">(abre em nova aba)</span>
         </a>
       )}
